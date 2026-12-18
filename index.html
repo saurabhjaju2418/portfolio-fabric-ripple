@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Saurabh Jaju — Senior Software Engineer at Emirates, Dubai. Java, Spring, AI Agents and MCP. Beacon, VaultFind, 330 LeetCode solutions, CodeWithJazz.">
+<title>Saurabh Jaju — Fabric Portfolio</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --bg:#141126;--bg2:#1d1838;--surface:#221c42;--surface2:#2a2352;--text:#f4f1ff;--muted:#c9c2e8;
+  --accent:#ffb454;--accent2:#7ee0c3;--on-accent:#241300;--border:#4a3f7d;--danger:#ff8a8a;
+  --shadow:0 18px 45px rgba(0,0,0,.38);--radius:18px;--weave:rgba(255,255,255,.045);
+}
+html[data-theme="light"]{
+  --bg:#f6efe3;--bg2:#efe3cf;--surface:#fffaf0;--surface2:#fff3dd;--text:#251d12;--muted:#5d4f38;
+  --accent:#9a4b00;--accent2:#006b54;--on-accent:#ffffff;--border:#cdbb96;--danger:#b00020;
+  --shadow:0 16px 38px rgba(90,60,10,.16);--weave:rgba(90,60,10,.06);
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:
+  repeating-linear-gradient(0deg,var(--weave) 0 1px,transparent 1px 7px),
+  repeating-linear-gradient(90deg,var(--weave) 0 1px,transparent 1px 7px),
+  linear-gradient(160deg,var(--bg),var(--bg2));color:var(--text);line-height:1.6}
+a{color:var(--accent2)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+p,li{max-width:68ch} /* UX 10: readable line length */
+/* Header — primary button always in same place (UX 1) */
+header{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 86%,transparent);border-bottom:2px dashed var(--border)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0}
+.brand{font-weight:900;font-size:1.15rem;letter-spacing:.02em;margin-inline-end:auto}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{min-height:48px;display:inline-flex;align-items:center;padding:8px 12px;color:var(--text);text-decoration:none;font-weight:650}
+.picker{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.picker .lab{font-size:.82rem;color:var(--muted);font-weight:700}
+button,.btn{min-height:48px;min-width:48px;padding:10px 16px;border-radius:999px;border:2px solid var(--border);
+  background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover{border-color:var(--accent)}
+/* UX 6: selected = check + thick border + underline, not colour alone */
+button[aria-pressed="true"]{border-color:var(--accent);border-width:3px;text-decoration:underline;text-underline-offset:4px}
+button[aria-pressed="true"]::before{content:"✓";font-weight:900;color:var(--accent)}
+.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.primary:hover{filter:brightness(1.07)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.hero{padding:56px 0 28px}
+.eyebrow{color:var(--accent);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05;margin:.25em 0;max-width:16ch}
+.lead{font-size:1.15rem;color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.stat{background:var(--surface);border:2px dashed var(--border);border-radius:var(--radius);padding:14px 18px;min-width:150px}
+.stat b{font-size:1.6rem;display:block;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chips li{border:1.5px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 13px;font-weight:650}
+section{padding:34px 0}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:.2em 0 .4em}
+.hint{color:var(--muted)}
+/* Toolbar: label above field (UX 2) */
+.toolbar{display:grid;gap:14px;margin:18px 0}
+label{display:block;font-weight:800;margin-bottom:6px}
+input,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:2px solid var(--border);
+  background:var(--surface);color:var(--text);font:inherit}
+textarea{min-height:120px;resize:vertical}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+/* Fabric sheets */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px;perspective:1100px}
+.sheet{position:relative;overflow:hidden;border-radius:8px 22px 8px 22px;padding:24px;cursor:grab;touch-action:pan-y;
+  background:
+    repeating-linear-gradient(0deg,var(--weave) 0 1px,transparent 1px 6px),
+    repeating-linear-gradient(90deg,var(--weave) 0 1px,transparent 1px 6px),
+    radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 20%,transparent),transparent 62%),
+    linear-gradient(150deg,var(--surface2),var(--surface));
+  border:2px solid var(--border);box-shadow:var(--shadow);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate(var(--tx,0px),var(--ty,0px));
+  transition:transform .45s cubic-bezier(.2,1.6,.35,1),border-color .2s;will-change:transform}
+.sheet::before{content:"";position:absolute;inset:9px;border:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);
+  border-radius:6px 16px 6px 16px;pointer-events:none} /* stitched seam */
+.sheet:hover,.sheet:focus-visible{border-color:var(--accent)}
+.sheet:active{cursor:grabbing}
+.sheet canvas.ripple{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sheet>*{position:relative;z-index:1}
+.sheet h3{margin:.35em 0 .3em;font-size:1.45rem}
+.sheet p{color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:.83rem;letter-spacing:.06em;text-transform:uppercase;
+  border:2px solid var(--accent2);color:var(--accent2);border-radius:999px;padding:5px 11px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;padding:0;list-style:none;margin:14px 0}
+.tags li{font-size:.85rem;border:1px solid var(--border);border-radius:999px;padding:4px 10px}
+.sheet .open{margin-top:6px}
+/* UX 8: empty state guides next step */
+.empty{border:2px dashed var(--border);border-radius:var(--radius);padding:28px;text-align:center;background:var(--surface)}
+.empty[hidden]{display:none}
+/* Dialog */
+dialog{border:2px dashed var(--accent);border-radius:20px;background:var(--surface);color:var(--text);
+  max-width:min(620px,calc(100vw - 32px));width:100%;padding:0;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(8,5,20,.68)}
+.dlg{padding:26px}
+.dlg-foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:22px;
+  border-top:2px dashed var(--border);padding-top:18px} /* primary stays at inline-end, same spot (UX 1) */
+/* Contact multi-step: progress (UX 5) */
+.progress{height:14px;border:2px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface)}
+.progress i{display:block;height:100%;width:50%;background:repeating-linear-gradient(45deg,var(--accent) 0 10px,var(--accent2) 10px 20px);transition:width .35s}
+.err{color:var(--danger);font-weight:700;min-height:1.4em;margin:6px 0 0} /* UX 3: explains the fix */
+.field{margin-bottom:16px}
+.form-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:20px}
+.danger-zone{border-top:2px dashed var(--danger);padding-top:16px;margin-top:28px} /* UX 7: destructive kept apart */
+.danger{border-color:var(--danger);color:var(--danger)}
+.card{background:var(--surface);border:2px dashed var(--border);border-radius:var(--radius);padding:24px}
+footer{border-top:2px dashed var(--border);padding:26px 0 42px;color:var(--muted)}
+.skip{position:absolute;inset-inline-start:-9999px;top:8px;background:var(--accent);color:var(--on-accent);padding:12px 16px;border-radius:10px;z-index:50}
+.skip:focus{inset-inline-start:8px}
+@media(max-width:640px){.hero{padding-top:34px}.brand{width:100%}.stat{flex:1 1 42%}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .sheet{transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#projects" data-i18n="skip">Skip to projects</a>
+<header><div class="wrap bar">
+  <div class="brand">Saurabh <span>Jaju</span></div>
+  <nav aria-label="Main">
+    <a href="#projects" data-i18n="navProjects">Projects</a>
+    <a href="#about" data-i18n="navAbout">About</a>
+    <a href="#contact" data-i18n="navContact">Contact</a>
+  </nav>
+  <div class="picker" role="group" aria-label="Language">
+    <span class="lab" data-i18n="langLabel">Language</span>
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+    <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
+  </div>
+  <div class="picker" role="group" aria-label="Theme">
+    <span class="lab" data-i18n="themeLabel">Theme</span>
+    <button type="button" data-theme-btn="dark" aria-pressed="true" data-i18n="themeDark">Dark</button>
+    <button type="button" data-theme-btn="system" aria-pressed="false" data-i18n="themeSystem">System</button>
+    <button type="button" data-theme-btn="day" aria-pressed="false" data-i18n="themeDay">Day</button>
+  </div>
+  <a class="btn primary" href="#projects" data-i18n="ctaProjects">View projects</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow" data-i18n="eyebrow">Fabric portfolio · Dubai, UAE</p>
+    <h1 data-i18n="h1">Software woven to hold under real load.</h1>
+    <p class="lead" data-i18n="lead">I am Saurabh Jaju, Senior Software Engineer at Emirates in Dubai, with 10+ years building Java and Spring systems — now weaving in AI agents and MCP tools that do useful, honest work.</p>
+    <div class="stats">
+      <div class="stat"><b>10+</b><span data-i18n="statYears">years of engineering</span></div>
+      <div class="stat"><b>330</b><span data-i18n="statLeet">LeetCode Java solutions accepted</span></div>
+      <div class="stat"><b>2</b><span data-i18n="statLive">live products you can open today</span></div>
+    </div>
+    <ul class="chips" aria-label="Skills">
+      <li>Java</li><li>Spring</li><li data-i18n="chipAgents">AI Agents</li><li>MCP</li>
+      <li data-i18n="chipApis">APIs</li><li>CodeWithJazz</li>
+    </ul>
+    <p class="hint" data-i18n="fabricHint">Try the fabric: move or drag across a project sheet below and it ripples. Click a sheet to open its details.</p>
+  </div>
+
+  <section id="projects" aria-labelledby="projectsH">
+    <h2 id="projectsH" data-i18n="projectsH">Project sheets</h2>
+    <p class="hint" data-i18n="projectsSub">Each sheet states its real status plainly — live, building, or local only. Nothing is dressed up as shipped when it is not.</p>
+    <div class="toolbar">
+      <div>
+        <label for="search" data-i18n="searchLabel">Search projects</label>
+        <input id="search" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Type a name or skill, e.g. MCP">
+      </div>
+      <div class="filters" role="group" aria-label="Filter">
+        <button type="button" data-filter="all" aria-pressed="true" data-i18n="fAll">All</button>
+        <button type="button" data-filter="live" aria-pressed="false" data-i18n="fLive">Live</button>
+        <button type="button" data-filter="building" aria-pressed="false" data-i18n="fBuilding">Building</button>
+        <button type="button" data-filter="local" aria-pressed="false" data-i18n="fLocal">Local / internal</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <h3 data-i18n="emptyH">No sheet matches that search</h3>
+      <p data-i18n="emptyP">Try a shorter word, or clear the search and filter to see every project sheet again.</p>
+      <button type="button" class="primary" id="resetBtn" data-i18n="emptyBtn">Show all projects</button>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="aboutH">
+    <h2 id="aboutH" data-i18n="aboutH">About</h2>
+    <div class="card">
+      <p data-i18n="about1">Senior Software Engineer at Emirates, based in Dubai. My core craft is Java and Spring back-end systems: APIs, integrations and the unglamorous reliability work that keeps them standing.</p>
+      <p data-i18n="about2">My current thread is AI agents and the Model Context Protocol (MCP) — connecting models to real tools safely, with a human approving anything public. CodeWithJazz is where I share that learning in public, in plain language first.</p>
+      <p data-i18n="about3">Proof over claims: 330 accepted LeetCode solutions in Java, two live products linked above, and status labels on every sheet that say exactly how finished each thing is.</p>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactH">
+    <h2 id="contactH" data-i18n="contactH">Write a message</h2>
+    <p class="hint" data-i18n="contactSub">This is a static page with no server, so nothing is sent anywhere. Fill this in and it prepares a copy-ready message for you.</p>
+    <div class="card">
+      <p><strong id="stepText">Step 1 of 2</strong></p>
+      <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+      <form id="form" novalidate>
+        <div id="step1">
+          <div class="field">
+            <label for="name" data-i18n="nameLabel">Your name</label>
+            <input id="name" name="name" autocomplete="name">
+            <p class="err" id="nameErr" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="email" data-i18n="emailLabel">Your email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+            <p class="err" id="emailErr" role="alert"></p>
+          </div>
+        </div>
+        <div id="step2" hidden>
+          <div class="field">
+            <label for="msg" data-i18n="msgLabel">Your message</label>
+            <textarea id="msg" name="msg"></textarea>
+            <p class="err" id="msgErr" role="alert"></p>
+          </div>
+          <div class="field" id="resultBox" hidden>
+            <label for="result" data-i18n="resultLabel">Your copy-ready message</label>
+            <textarea id="result" readonly></textarea>
+          </div>
+        </div>
+
+        <div class="form-foot">
+          <button type="button" id="backBtn" hidden data-i18n="back">Back</button>
+          <span class="hint" id="disabledWhy"></span>
+          <button type="button" class="primary" id="nextBtn" data-i18n="continueBtn">Continue</button>
+        </div>
+      </form>
+
+      <div class="danger-zone">
+        <p class="hint" data-i18n="clearHint">Clearing removes everything you typed in this form. It is kept away from Continue so it cannot be tapped by mistake.</p>
+        <button type="button" class="danger" id="clearBtn" data-i18n="clearBtn">Clear the whole form</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>Saurabh Jaju</strong> · <span data-i18n="footRole">Senior Software Engineer, Emirates · Dubai</span></p>
+  <p data-i18n="footNote">Built as one static page. Language and theme choices are saved on this device only.</p>
+</div></footer>
+
+<dialog id="detail" aria-labelledby="dTitle">
+  <div class="dlg">
+    <span class="status" id="dStatus"></span>
+    <h2 id="dTitle"></h2>
+    <p id="dBody"></p>
+    <ul class="tags" id="dTags"></ul>
+    <p class="hint" id="dNoLink" hidden data-i18n="noLink">No public link for this one yet — it is not published, so there is nothing honest to link to.</p>
+    <div class="dlg-foot">
+      <button type="button" id="dClose" data-i18n="close">Close</button>
+      <a class="btn primary" id="dLink" href="#" target="_blank" rel="noopener" data-i18n="visit">Visit live site</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+
+const I18N={
+en:{skip:"Skip to projects",navProjects:"Projects",navAbout:"About",navContact:"Contact",langLabel:"Language",themeLabel:"Theme",
+themeDark:"Dark",themeSystem:"System",themeDay:"Day",ctaProjects:"View projects",eyebrow:"Fabric portfolio · Dubai, UAE",
+h1:"Software woven to hold under real load.",
+lead:"I am Saurabh Jaju, Senior Software Engineer at Emirates in Dubai, with 10+ years building Java and Spring systems — now weaving in AI agents and MCP tools that do useful, honest work.",
+statYears:"years of engineering",statLeet:"LeetCode Java solutions accepted",statLive:"live products you can open today",
+chipAgents:"AI Agents",chipApis:"APIs",
+fabricHint:"Try the fabric: move or drag across a project sheet below and it ripples. Click a sheet to open its details.",
+projectsH:"Project sheets",projectsSub:"Each sheet states its real status plainly — live, building, or local only. Nothing is dressed up as shipped when it is not.",
+searchLabel:"Search projects",searchPh:"Type a name or skill, e.g. MCP",fAll:"All",fLive:"Live",fBuilding:"Building",fLocal:"Local / internal",
+emptyH:"No sheet matches that search",emptyP:"Try a shorter word, or clear the search and filter to see every project sheet again.",emptyBtn:"Show all projects",
+aboutH:"About",
+about1:"Senior Software Engineer at Emirates, based in Dubai. My core craft is Java and Spring back-end systems: APIs, integrations and the unglamorous reliability work that keeps them standing.",
+about2:"My current thread is AI agents and the Model Context Protocol (MCP) — connecting models to real tools safely, with a human approving anything public. CodeWithJazz is where I share that learning in public, in plain language first.",
+about3:"Proof over claims: 330 accepted LeetCode solutions in Java, two live products linked above, and status labels on every sheet that say exactly how finished each thing is.",
+contactH:"Write a message",contactSub:"This is a static page with no server, so nothing is sent anywhere. Fill this in and it prepares a copy-ready message for you.",
+stepOf:(a,b)=>`Step ${a} of ${b}`,nameLabel:"Your name",emailLabel:"Your email",msgLabel:"Your message",resultLabel:"Your copy-ready message",
+back:"Back",continueBtn:"Continue",prepare:"Prepare message",copy:"Copy message",copied:"Copied — paste it wherever you like.",
+clearHint:"Clearing removes everything you typed in this form. It is kept away from Continue so it cannot be tapped by mistake.",clearBtn:"Clear the whole form",
+footRole:"Senior Software Engineer, Emirates · Dubai",footNote:"Built as one static page. Language and theme choices are saved on this device only.",
+noLink:"No public link for this one yet — it is not published, so there is nothing honest to link to.",close:"Close",visit:"Visit live site",open:"Open details",
+whyName:"Continue is off until you add your name (at least 2 letters).",whyEmail:"Continue is off until the email looks complete, like name@example.com.",
+whyMsg:"Prepare is off until your message has at least 10 characters.",ready:"Ready — you can continue.",
+errName:"Please add your name, at least 2 letters, so I know who is writing.",errEmail:"That email looks incomplete. Check it has an @ and a domain, like name@example.com.",
+errMsg:"Please write a little more — at least 10 characters — so your message says what you need."},
+hi:{skip:"परियोजनाओं पर जाएँ",navProjects:"परियोजनाएँ",navAbout:"परिचय",navContact:"संपर्क",langLabel:"भाषा",themeLabel:"थीम",
+themeDark:"डार्क",themeSystem:"सिस्टम",themeDay:"दिन",ctaProjects:"परियोजनाएँ देखें",eyebrow:"फ़ैब्रिक पोर्टफ़ोलियो · दुबई, UAE",
+h1:"असली भार में भी टिकने वाला सॉफ़्टवेयर।",
+lead:"मैं सौरभ जाजू हूँ, दुबई में Emirates में Senior Software Engineer, 10+ वर्षों से Java और Spring सिस्टम बना रहा हूँ — अब AI agents और MCP टूल्स भी जोड़ रहा हूँ जो सच में उपयोगी काम करें।",
+statYears:"वर्षों का अनुभव",statLeet:"LeetCode Java समाधान स्वीकृत",statLive:"लाइव प्रोडक्ट जो आप आज खोल सकते हैं",
+chipAgents:"AI Agents",chipApis:"APIs",
+fabricHint:"कपड़ा आज़माएँ: नीचे किसी परियोजना शीट पर घुमाएँ या खींचें, वह लहराएगी। विवरण के लिए शीट पर क्लिक करें।",
+projectsH:"परियोजना शीट",projectsSub:"हर शीट अपनी असली स्थिति साफ़ बताती है — लाइव, बन रही है, या केवल स्थानीय। जो तैयार नहीं है, उसे तैयार नहीं दिखाया गया।",
+searchLabel:"परियोजनाएँ खोजें",searchPh:"नाम या कौशल लिखें, जैसे MCP",fAll:"सभी",fLive:"लाइव",fBuilding:"बन रही है",fLocal:"स्थानीय / आंतरिक",
+emptyH:"इस खोज से कोई शीट नहीं मिली",emptyP:"छोटा शब्द आज़माएँ, या खोज और फ़िल्टर साफ़ करके सभी शीट फिर देखें।",emptyBtn:"सभी परियोजनाएँ दिखाएँ",
+aboutH:"परिचय",
+about1:"दुबई में स्थित, Emirates में Senior Software Engineer। मेरा मुख्य काम Java और Spring बैक-एंड सिस्टम है: APIs, integrations और उन्हें स्थिर रखने वाला विश्वसनीयता का काम।",
+about2:"मेरा वर्तमान ध्यान AI agents और Model Context Protocol (MCP) पर है — मॉडल को असली टूल्स से सुरक्षित जोड़ना, सार्वजनिक चीज़ों पर इंसान की मंज़ूरी के साथ। CodeWithJazz पर मैं यह सीख सरल भाषा में साझा करता हूँ।",
+about3:"दावे नहीं, सबूत: Java में 330 स्वीकृत LeetCode समाधान, ऊपर जुड़े दो लाइव प्रोडक्ट, और हर शीट पर स्थिति का साफ़ लेबल।",
+contactH:"संदेश लिखें",contactSub:"यह एक static पेज है, कोई server नहीं है, इसलिए कुछ भी कहीं नहीं भेजा जाता। इसे भरें, यह कॉपी करने योग्य संदेश तैयार करेगा।",
+stepOf:(a,b)=>`चरण ${a} / ${b}`,nameLabel:"आपका नाम",emailLabel:"आपका ईमेल",msgLabel:"आपका संदेश",resultLabel:"कॉपी करने योग्य संदेश",
+back:"पीछे",continueBtn:"आगे बढ़ें",prepare:"संदेश तैयार करें",copy:"संदेश कॉपी करें",copied:"कॉपी हो गया — जहाँ चाहें चिपकाएँ।",
+clearHint:"साफ़ करने से इस फ़ॉर्म में लिखा सब हट जाएगा। यह आगे बढ़ें बटन से दूर रखा गया है ताकि ग़लती से न दबे।",clearBtn:"पूरा फ़ॉर्म साफ़ करें",
+footRole:"Senior Software Engineer, Emirates · दुबई",footNote:"एक static पेज के रूप में बना है। भाषा और थीम का चुनाव केवल इसी डिवाइस पर सहेजा जाता है।",
+noLink:"इसके लिए अभी कोई सार्वजनिक लिंक नहीं है — यह प्रकाशित नहीं है, इसलिए ईमानदारी से जोड़ने को कुछ नहीं है।",close:"बंद करें",visit:"लाइव साइट देखें",open:"विवरण खोलें",
+whyName:"जब तक आप अपना नाम (कम से कम 2 अक्षर) नहीं जोड़ते, आगे बढ़ें बंद है।",whyEmail:"जब तक ईमेल पूरा न लगे, जैसे name@example.com, आगे बढ़ें बंद है।",
+whyMsg:"जब तक संदेश कम से कम 10 अक्षरों का न हो, तैयार करें बंद है।",ready:"तैयार है — आप आगे बढ़ सकते हैं।",
+errName:"कृपया अपना नाम जोड़ें, कम से कम 2 अक्षर, ताकि पता चले कौन लिख रहा है।",errEmail:"यह ईमेल अधूरा लगता है। जाँचें कि इसमें @ और domain हो, जैसे name@example.com।",
+errMsg:"कृपया थोड़ा और लिखें — कम से कम 10 अक्षर — ताकि संदेश से आपकी ज़रूरत समझ आए।"},
+ar:{skip:"تخطَّ إلى المشاريع",navProjects:"المشاريع",navAbout:"نبذة",navContact:"تواصل",langLabel:"اللغة",themeLabel:"المظهر",
+themeDark:"داكن",themeSystem:"النظام",themeDay:"نهاري",ctaProjects:"عرض المشاريع",eyebrow:"معرض القماش · دبي، الإمارات",
+h1:"برمجيات منسوجة لتصمد تحت الحمل الحقيقي.",
+lead:"أنا ساوراب جاجو، مهندس برمجيات أول في طيران الإمارات في دبي، بخبرة أكثر من 10 سنوات في بناء أنظمة Java وSpring — والآن أنسج وكلاء الذكاء الاصطناعي وأدوات MCP التي تؤدي عملًا مفيدًا وصادقًا.",
+statYears:"سنوات من الهندسة",statLeet:"حل LeetCode بلغة Java مقبول",statLive:"منتجان مباشران يمكنك فتحهما اليوم",
+chipAgents:"وكلاء AI",chipApis:"واجهات API",
+fabricHint:"جرّب القماش: حرّك أو اسحب فوق ورقة مشروع بالأسفل وستتموّج. انقر على الورقة لفتح تفاصيلها.",
+projectsH:"أوراق المشاريع",projectsSub:"كل ورقة توضّح حالتها الحقيقية بصراحة — مباشر، قيد البناء، أو محلي فقط. لا يُعرض شيء على أنه منشور وهو ليس كذلك.",
+searchLabel:"ابحث في المشاريع",searchPh:"اكتب اسمًا أو مهارة، مثل MCP",fAll:"الكل",fLive:"مباشر",fBuilding:"قيد البناء",fLocal:"محلي / داخلي",
+emptyH:"لا توجد ورقة تطابق هذا البحث",emptyP:"جرّب كلمة أقصر، أو امسح البحث والتصفية لرؤية كل أوراق المشاريع مجددًا.",emptyBtn:"عرض كل المشاريع",
+aboutH:"نبذة",
+about1:"مهندس برمجيات أول في طيران الإمارات، مقيم في دبي. حرفتي الأساسية أنظمة Java وSpring الخلفية: واجهات API والتكاملات وأعمال الموثوقية التي تُبقيها قائمة.",
+about2:"خيطي الحالي هو وكلاء الذكاء الاصطناعي وبروتوكول MCP — ربط النماذج بأدوات حقيقية بأمان، مع موافقة إنسان على أي شيء عام. CodeWithJazz هو حيث أشارك هذا التعلم علنًا، بلغة بسيطة أولًا.",
+about3:"الدليل قبل الادعاء: 330 حل LeetCode مقبولًا بلغة Java، ومنتجان مباشران مرتبطان أعلاه، وملصقات حالة على كل ورقة تقول بالضبط مدى اكتمال كل شيء.",
+contactH:"اكتب رسالة",contactSub:"هذه صفحة ثابتة بلا خادم، لذا لا يُرسل شيء إلى أي مكان. املأ هذا وسيُجهّز رسالة جاهزة للنسخ.",
+stepOf:(a,b)=>`الخطوة ${a} من ${b}`,nameLabel:"اسمك",emailLabel:"بريدك الإلكتروني",msgLabel:"رسالتك",resultLabel:"رسالتك الجاهزة للنسخ",
+back:"رجوع",continueBtn:"متابعة",prepare:"تجهيز الرسالة",copy:"نسخ الرسالة",copied:"تم النسخ — الصقها أينما تريد.",
+clearHint:"المسح يزيل كل ما كتبته في هذا النموذج. إنه بعيد عن زر المتابعة حتى لا يُضغط بالخطأ.",clearBtn:"مسح النموذج كله",
+footRole:"مهندس برمجيات أول، طيران الإمارات · دبي",footNote:"بُني كصفحة ثابتة واحدة. تُحفظ اختيارات اللغة والمظهر على هذا الجهاز فقط.",
+noLink:"لا يوجد رابط عام لهذا بعد — إنه غير منشور، لذا لا يوجد ما يصح ربطه بصدق.",close:"إغلاق",visit:"زيارة الموقع المباشر",open:"فتح التفاصيل",
+whyName:"المتابعة متوقفة حتى تضيف اسمك (حرفان على الأقل).",whyEmail:"المتابعة متوقفة حتى يبدو البريد مكتملًا، مثل name@example.com.",
+whyMsg:"التجهيز متوقف حتى تكون رسالتك 10 أحرف على الأقل.",ready:"جاهز — يمكنك المتابعة.",
+errName:"يرجى إضافة اسمك، حرفين على الأقل، حتى أعرف من يكتب.",errEmail:"يبدو هذا البريد غير مكتمل. تحقق من وجود @ ونطاق، مثل name@example.com.",
+errMsg:"يرجى كتابة المزيد قليلًا — 10 أحرف على الأقل — حتى توضح رسالتك ما تحتاجه."}
+};
+
+const PROJECTS=[
+{id:"beacon",cat:"live",url:"https://beacon-ctm.pages.dev/",tags:["AI Agents","MCP","Java"],
+ en:{t:"Beacon",s:"Live",d:"An AI triage assistant with an MCP endpoint. Open the live site and try it — where a model key is not configured it falls back to local logic, and it says so rather than pretending."},
+ hi:{t:"Beacon",s:"लाइव",d:"MCP endpoint वाला AI triage सहायक। लाइव साइट खोलकर आज़माएँ — जहाँ model key नहीं है वहाँ यह स्थानीय logic पर चलता है, और यह बात साफ़ बताता है।"},
+ ar:{t:"Beacon",s:"مباشر",d:"مساعد فرز بالذكاء الاصطناعي مع نقطة MCP. افتح الموقع المباشر وجرّبه — حيث لا يوجد مفتاح نموذج يعود إلى منطق محلي، ويقول ذلك بصراحة."}},
+{id:"vaultfind",cat:"live",url:"https://vaultfind.pages.dev/",tags:["Local-first","Privacy","Documents"],
+ en:{t:"VaultFind",s:"Live",d:"Secure document intelligence that runs local-first: your documents never leave your device. Built for people in the UAE and India juggling government, medical and personal papers."},
+ hi:{t:"VaultFind",s:"लाइव",d:"Local-first सुरक्षित दस्तावेज़ बुद्धिमत्ता: आपके दस्तावेज़ कभी आपके डिवाइस से बाहर नहीं जाते। UAE और भारत में सरकारी, चिकित्सा और निजी काग़ज़ संभालने वालों के लिए बना।"},
+ ar:{t:"VaultFind",s:"مباشر",d:"ذكاء مستندات آمن يعمل محليًا أولًا: مستنداتك لا تغادر جهازك أبدًا. صُنع لمن في الإمارات والهند يتعاملون مع أوراق حكومية وطبية وشخصية."}},
+{id:"leetcode",cat:"building",url:"",tags:["Java 21","DSA","Blind 75"],
+ en:{t:"330 LeetCode Solutions",s:"Building",d:"330 original Java 21 solutions, all accepted, with the Blind 75 set complete. The count is the real accepted count — not rounded up, not padded."},
+ hi:{t:"330 LeetCode समाधान",s:"बन रही है",d:"330 मूल Java 21 समाधान, सभी स्वीकृत, Blind 75 सेट पूरा। यह संख्या असली स्वीकृत संख्या है — बढ़ा-चढ़ाकर नहीं।"},
+ ar:{t:"330 حل LeetCode",s:"قيد البناء",d:"330 حلًا أصليًا بلغة Java 21، كلها مقبولة، ومجموعة Blind 75 مكتملة. الرقم هو عدد القبول الحقيقي — دون تقريب أو حشو."}},
+{id:"codewithjazz",cat:"building",url:"",tags:["Java","DSA","SQL","Python / AI"],
+ en:{t:"CodeWithJazz",s:"Building",d:"My public learning channel: short, plain-language engineering notes across Java, DSA, SQL and Python/AI. Growing in the open, one honest post at a time."},
+ hi:{t:"CodeWithJazz",s:"बन रही है",d:"मेरा सार्वजनिक सीखने का चैनल: Java, DSA, SQL और Python/AI पर छोटे, सरल भाषा के नोट्स। खुले में बढ़ रहा है, एक ईमानदार पोस्ट एक बार में।"},
+ ar:{t:"CodeWithJazz",s:"قيد البناء",d:"قناتي العامة للتعلم: ملاحظات هندسية قصيرة بلغة بسيطة في Java وDSA وSQL وPython/AI. تنمو في العلن، منشور صادق في كل مرة."}},
+{id:"emirates",cat:"local",url:"",tags:["Java","Spring","APIs","MCP"],
+ en:{t:"Airline Engineering at Emirates",s:"Internal work",d:"10+ years of Java and Spring systems in airline IT — APIs, integrations and migration work. Internal systems, so no public link; the craft shows in the live products above."},
+ hi:{t:"Emirates में एयरलाइन इंजीनियरिंग",s:"आंतरिक कार्य",d:"एयरलाइन IT में Java और Spring सिस्टम के 10+ वर्ष — APIs, integrations और migration कार्य। आंतरिक सिस्टम हैं, इसलिए कोई सार्वजनिक लिंक नहीं; कौशल ऊपर के लाइव प्रोडक्ट में दिखता है।"},
+ ar:{t:"هندسة الطيران في الإمارات",s:"عمل داخلي",d:"أكثر من 10 سنوات من أنظمة Java وSpring في تقنية الطيران — واجهات API وتكاملات وأعمال ترحيل. أنظمة داخلية، لذا لا رابط عام؛ الحرفة تظهر في المنتجات المباشرة أعلاه."}},
+{id:"glass",cat:"local",url:"",tags:["UI","CSS","Components"],
+ en:{t:"Glass UI Showcase",s:"Local only",d:"A local component showcase exploring glass surfaces and themes. It runs on my machine and is not published yet — labelled local only until it truly is live."},
+ hi:{t:"Glass UI Showcase",s:"केवल स्थानीय",d:"Glass सतहों और थीम को आज़माता स्थानीय component showcase। यह मेरी मशीन पर चलता है और अभी प्रकाशित नहीं है — जब तक सच में लाइव न हो, केवल स्थानीय लिखा रहेगा।"},
+ ar:{t:"Glass UI Showcase",s:"محلي فقط",d:"عرض مكونات محلي يستكشف الأسطح الزجاجية والمظاهر. يعمل على جهازي وغير منشور بعد — يُوسم محليًا فقط حتى يصبح مباشرًا فعلًا."}}
+];
+
+let lang=localStorage.getItem("fabric-lang")||"en"; if(!I18N[lang])lang="en";
+let themeChoice=localStorage.getItem("fabric-theme")||"dark";
+let filter="all", step=1, savedScroll=0, lastSheet=null;
+const t=()=>I18N[lang];
+
+function applyTheme(){
+  const sysDark=matchMedia("(prefers-color-scheme: dark)").matches;
+  const eff=themeChoice==="system"?(sysDark?"dark":"light"):themeChoice==="day"?"light":"dark";
+  document.documentElement.dataset.theme=eff;
+  $$("[data-theme-btn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeBtn===themeChoice)));
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(themeChoice==="system")applyTheme()});
+$$("[data-theme-btn]").forEach(b=>b.addEventListener("click",()=>{
+  themeChoice=b.dataset.themeBtn;localStorage.setItem("fabric-theme",themeChoice);applyTheme();
+}));
+
+function renderProjects(){
+  const q=$("#search").value.trim().toLowerCase();
+  const list=PROJECTS.filter(p=>(filter==="all"||p.cat===filter)&&
+    (!q||(p[lang].t+" "+p[lang].d+" "+p.tags.join(" ")).toLowerCase().includes(q)));
+  $("#grid").innerHTML=list.map(p=>`
+   <article class="sheet" tabindex="0" data-id="${p.id}" aria-label="${p[lang].t} — ${t().open}">
+     <canvas class="ripple" aria-hidden="true"></canvas>
+     <span class="status">● ${p[lang].s}</span>
+     <h3>${p[lang].t}</h3><p>${p[lang].d}</p>
+     <ul class="tags">${p.tags.map(x=>`<li>${x}</li>`).join("")}</ul>
+     <button type="button" class="open primary" data-open="${p.id}">${t().open}</button>
+   </article>`).join("");
+  $("#empty").hidden=list.length>0;
+  $$(".sheet").forEach(attachFabric);
+  $$("[data-open]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();openDetail(b.dataset.open,b.closest(".sheet"))}));
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  $$("[data-i18n]").forEach(el=>{const v=t()[el.dataset.i18n];if(typeof v==="string")el.textContent=v});
+  $$("[data-i18n-ph]").forEach(el=>{el.placeholder=t()[el.dataset.i18nPh]||""});
+  $$("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+  renderProjects();updateForm();
+}
+$$("[data-lang]").forEach(b=>b.addEventListener("click",()=>{
+  lang=b.dataset.lang;localStorage.setItem("fabric-lang",lang);applyLang();
+}));
+$$("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
+  filter=b.dataset.filter;
+  $$("[data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  renderProjects();
+}));
+$("#search").addEventListener("input",renderProjects);
+$("#resetBtn").addEventListener("click",()=>{
+  $("#search").value="";filter="all";
+  $$("[data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.filter==="all")));
+  renderProjects();$("#search").focus();
+});
+
+/* ---- Fabric ripple + deform ---- */
+function attachFabric(sheet){
+  const canvas=sheet.querySelector("canvas"),ctx=canvas.getContext("2d");
+  let ripples=[],raf=0,drag=null,moved=0;
+  const size=()=>{canvas.width=sheet.clientWidth;canvas.height=sheet.clientHeight};
+  size();
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const col=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+    ripples=ripples.filter(r=>r.a>0.01);
+    for(const r of ripples){
+      for(let i=0;i<3;i++){
+        ctx.beginPath();ctx.strokeStyle=col;ctx.globalAlpha=r.a*(0.5-i*0.14);ctx.lineWidth=2;
+        ctx.ellipse(r.x,r.y,r.r*(1-i*0.22),r.r*0.62*(1-i*0.22),0,0,Math.PI*2);ctx.stroke();
+      }
+      r.r+=2.6;r.a*=0.94;
+    }
+    ctx.globalAlpha=1;
+    if(ripples.length)raf=requestAnimationFrame(draw);else raf=0;
+  }
+  function ripple(x,y,power){if(reduced.matches)return;
+    ripples.push({x,y,r:6,a:power});if(ripples.length>26)ripples.shift();
+    if(!raf)raf=requestAnimationFrame(draw);
+  }
+  function deform(e){
+    if(reduced.matches)return;
+    const r=sheet.getBoundingClientRect();
+    const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    sheet.style.setProperty("--mx",(px*100)+"%");sheet.style.setProperty("--my",(py*100)+"%");
+    sheet.style.setProperty("--ry",((px-.5)*7)+"deg");
+    sheet.style.setProperty("--rx",((.5-py)*7)+"deg");
+    return{x:e.clientX-r.left,y:e.clientY-r.top};
+  }
+  sheet.addEventListener("pointermove",e=>{
+    if(canvas.width!==sheet.clientWidth||canvas.height!==sheet.clientHeight)size();
+    const p=deform(e);if(!p)return;
+    if(drag){moved=Math.max(moved,Math.hypot(e.clientX-drag.x,e.clientY-drag.y));
+      sheet.style.setProperty("--tx",((e.clientX-drag.x)*0.12)+"px");
+      sheet.style.setProperty("--ty",((e.clientY-drag.y)*0.12)+"px");
+      ripple(p.x,p.y,0.85);
+    }else ripple(p.x,p.y,0.38);
+  });
+  sheet.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};moved=0});
+  const release=()=>{drag=null;
+    sheet.style.setProperty("--tx","0px");sheet.style.setProperty("--ty","0px");};
+  sheet.addEventListener("pointerup",release);
+  sheet.addEventListener("pointerleave",()=>{release();
+    sheet.style.setProperty("--rx","0deg");sheet.style.setProperty("--ry","0deg");});
+  sheet.addEventListener("click",()=>{if(moved>8){moved=0;return}openDetail(sheet.dataset.id,sheet)});
+  sheet.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(sheet.dataset.id,sheet)}
+  });
+}
+
+/* ---- Detail dialog: scroll + focus preserved on back (UX 4) ---- */
+const dlg=$("#detail");
+function openDetail(id,sheet){
+  const p=PROJECTS.find(x=>x.id===id);if(!p)return;
+  savedScroll=scrollY;lastSheet=sheet||null;
+  $("#dStatus").textContent="● "+p[lang].s;
+  $("#dTitle").textContent=p[lang].t;
+  $("#dBody").textContent=p[lang].d;
+  $("#dTags").innerHTML=p.tags.map(x=>`<li>${x}</li>`).join("");
+  const link=$("#dLink");
+  if(p.url){link.href=p.url;link.hidden=false;$("#dNoLink").hidden=true}
+  else{link.hidden=true;$("#dNoLink").hidden=false}
+  if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
+  $("#dClose").focus();
+}
+function closeDetail(){
+  if(dlg.open)dlg.close();else dlg.removeAttribute("open");
+  scrollTo(0,savedScroll);               /* return to the exact sheet, not the top */
+  if(lastSheet)lastSheet.focus({preventScroll:true});
+}
+$("#dClose").addEventListener("click",closeDetail);
+dlg.addEventListener("click",e=>{if(e.target===dlg)closeDetail()});
+dlg.addEventListener("cancel",e=>{e.preventDefault();closeDetail()});
+
+/* ---- Contact form: labels above, fix-it errors, progress, disabled-why ---- */
+const nameOk=()=>$("#name").value.trim().length>=2;
+const emailOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#email").value.trim());
+const msgOk=()=>$("#msg").value.trim().length>=10;
+function updateForm(){
+  $("#stepText").textContent=t().stepOf(step,2);
+  $("#progressBar").style.width=(step*50)+"%";
+  $("#step1").hidden=step!==1;$("#step2").hidden=step!==2;
+  $("#backBtn").hidden=step!==2;
+  const next=$("#nextBtn");
+  if(step===1){
+    next.textContent=t().continueBtn;
+    next.disabled=!(nameOk()&&emailOk());
+    $("#disabledWhy").textContent=next.disabled?(!nameOk()?t().whyName:t().whyEmail):t().ready;
+  }else{
+    const done=!$("#resultBox").hidden;
+    next.textContent=done?t().copy:t().prepare;
+    next.disabled=!done&&!msgOk();
+    $("#disabledWhy").textContent=next.disabled?t().whyMsg:t().ready;
+  }
+}
+["name","email","msg"].forEach(id=>$("#"+id).addEventListener("input",()=>{
+  $("#"+id+"Err").textContent="";updateForm();
+}));
+$("#nextBtn").addEventListener("click",()=>{
+  if(step===1){
+    if(!nameOk()){$("#nameErr").textContent=t().errName;$("#name").focus();return}
+    if(!emailOk()){$("#emailErr").textContent=t().errEmail;$("#email").focus();return}
+    step=2;updateForm();$("#msg").focus();return;
+  }
+  if($("#resultBox").hidden){
+    if(!msgOk()){$("#msgErr").textContent=t().errMsg;$("#msg").focus();return}
+    $("#result").value=`${$("#name").value.trim()} <${$("#email").value.trim()}>\n\n${$("#msg").value.trim()}`;
+    $("#resultBox").hidden=false;updateForm();$("#result").focus();$("#result").select();
+  }else{
+    const done=()=>{$("#disabledWhy").textContent=t().copied};
+    if(navigator.clipboard?.writeText)navigator.clipboard.writeText($("#result").value).then(done).catch(()=>{$("#result").select()});
+    else{$("#result").select();document.execCommand?.("copy");done()}
+  }
+});
+$("#backBtn").addEventListener("click",()=>{step=1;updateForm();$("#name").focus()});
+$("#clearBtn").addEventListener("click",()=>{
+  ["name","email","msg","result"].forEach(id=>$("#"+id).value="");
+  ["nameErr","emailErr","msgErr"].forEach(id=>$("#"+id).textContent="");
+  $("#resultBox").hidden=true;step=1;updateForm();$("#name").focus();
+});
+
+applyTheme();applyLang();
+</script>
+</body>
+</html>
